@@ -1,0 +1,112 @@
+body{
+    background: pink;
+    font-family:cursive;
+}
+
+.box{
+    width:350px;
+    margin:50px auto;
+    padding:20px;
+    background:black;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    color:white;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.row{
+    display:flex;
+    gap:11px;
+    margin-bottom:12px;
+}
+
+input{
+    flex:1;
+    padding:8px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+}
+
+.addBtn{
+    background:gray;
+    color:pink;
+   
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.addBtn:hover{
+    background:blue;
+}
+
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th{
+    background:#334155;
+    padding:8px;
+}
+
+.table td{
+    padding:8px;
+    border-bottom:1px  maroon;
+}
+
+
+.done{
+    text-decoration: line-through;
+    color:red;
+}
+
+
+.actions{
+    display:flex;
+    gap:5px;
+    justify-content:center;
+}
+
+
+.button{
+    padding:4px 8px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.completeBtn{
+    background:#22c55e;
+    color:white;
+}
+.completeBtn:hover{
+    background:#16a34a;
+}
+
+.editBtn{
+    background:pink;
+    color:black;
+}
+.editBtn:hover{
+    background:purple;
+}
+
+.deleteBtn{
+    background:#ef4444;
+    color:white;
+}
+.deleteBtn:hover{
+    background:#dc2626;
+}
