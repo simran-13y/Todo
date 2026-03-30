@@ -1,70 +1,100 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import styles from "./style.module.css";
 
+
 function Todo() {
-    const [text, setText] = useState("");
-    const [items, setItems] = useState<{ value: string; done: boolean }[]>([]);
-    const [editIndex, setEditIndex] = useState<number | null>(null);
+  const [inputValue, setInputValue] = useState("");
+  const[filter,setFilter]=useState("all");
+  const [tasks, setTasks] = useState<{ text: string; done: boolean;deleted:boolean }[]>(() => {
+  const saved = localStorage.getItem("tasks");
+  return saved ? JSON.parse(saved) : [];
+});
+  useEffect(()=>{
+    localStorage.setItem("tasks",JSON.stringify(tasks));
+  },[tasks]);
 
+
+
+  const [editId, setEditId] = useState<number | null>(null);
+  const handleSubmit = (e: any) => {e.preventDefault();
+
+    if (!inputValue.trim()) return;
+
+    if (editId !== null) {
+      const updated = [...tasks];
+      updated[editId].text = inputValue;
+      setTasks(updated);
+      setEditId(null);
+    } 
+    else 
+    {
+      setTasks([...tasks, { text: inputValue, done: false,deleted:false }]);
+    }
+    setInputValue("");
+  };
+
+const handleDelete = (index: number) => {
+const updated =[...tasks];
+updated[index].deleted=true;
+setTasks(updated);
+};
+
+const filteredTasks = tasks
+  .map((task, index) => ({ task, index })) // original index save
+  .filter(({ task }) => {
+    if (filter === "completed") return task.done && !task.deleted;
+    if (filter === "deleted") return task.deleted;
+    return !task.deleted;
+  });
+
+  const handleComplete = (index: number) => {
+    const updated = [...tasks];
+    updated[index].done = !updated[index].done;
+    setTasks(updated);
+  };
+
+  const handleEdit = (index: number) => {
+    setInputValue(tasks[index].text);
+    setEditId(index);
+  };
+
+  return (
     
-    function handleClick() {
-        if (text.trim() === "") return;
-        if (editIndex !== null) {const temp = [...items];
-            temp[editIndex].value = text;setItems(temp);setEditIndex(null);}
-             else {
-            setItems([...items, { value: text, done: false }]);} setText("");}
+    <section className={styles.container}>
+      <h2>Todo App</h2>
+<select
+  value={filter}
+  onChange={(e) => setFilter(e.target.value)}
+  className={styles.dropdown}
+>
+  <option value="all">All</option>
+  <option value="completed">Completed</option>
+  <option value="deleted">Deleted</option>
+</select>
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <input type="text"className={styles.todoInput}autoComplete="off"value={inputValue}onChange={(e) => setInputValue(e.target.value)} />
 
-    function handleDelete(index: number) {
-        const temp = [...items];
-        temp.splice(index, 1); setItems(temp);
+        <button type="submit"className={`${styles.todoBtn} ${ inputValue ? styles.active : "" }`}disabled={!inputValue}>{editId !== null ? "Update" : "Add "} </button>
+      </form>
+      <div className={styles.list}>
+        {filteredTasks.map(({task, index}) => (
+          <div key={index} className={styles.item}>
+            <span className={task.done ? styles.done : ""}>
+              {task.text} </span>
 
-        if (editIndex === index) {
-            setEditIndex(null);setText("");
-        }
-    }
+            <div className={styles.actions}>
+            <button
+                className={styles.completeBtn}onClick={() => handleComplete(index)}disabled={task.done}>Complete
+            </button>
 
-    function handleComplete(index: number) {
-        const temp = [...items];
-        temp[index].done = !temp[index].done;
-        setItems(temp);
-    }
-
-    function handleEdit(index: number) 
-    {setText(items[index].value);setEditIndex(index);}
-
-    return (
-        <div className={styles.box}>
-            <h3>Todo List</h3>
-
-            <div className={styles.row}>
-                <input value={text}onChange={(e) => setText(e.target.value)}placeholder="type here"/>
-
-               <button className={styles.addBtn} onClick={handleClick}>{editIndex !== null ? "Update" : "Add"}</button>
+            <button className={styles.editBtn}onClick={() => handleEdit(index)}   disabled={task.done}>Edit</button>
+            <button className={styles.deleteBtn}onClick={() => handleDelete(index)}> Delete</button>
             </div>
-
-            <table className={styles.table}>
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {items.map((item, index) => (
-                        <tr key={index}>
-                            <td className={item.done ? styles.done : ""}> {item.value} </td>
-                            <td>
-                                <button className={styles.completeBtn}onClick={() => handleComplete(index)} disabled={item.done}>Complete</button>
-                                <button className={styles.deleteBtn}onClick={() => handleDelete(index)}>Delete</button>
-                                 <button className={styles.editBtn}onClick={() => handleEdit(index)}disabled={item.done}>Edit</button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
-    );
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default Todo;

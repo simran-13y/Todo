@@ -1,112 +1,85 @@
-body{
-    background: pink;
-    font-family:cursive;
+.container {
+  width: 350px;
+  margin: 40px auto;
+  text-align: center;
 }
 
-.box{
-    width:350px;
-    margin:50px auto;
-    padding:20px;
-    background:black;
-    border-radius:12px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.4);
-    color:white;
+.form {
+  display: flex;
+  gap: 10px;
 }
 
-h2{
-    text-align:center;
-    margin-bottom:10px;
+.todoInput {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid gray;
+  border-radius: 5px;
 }
 
-.row{
-    display:flex;
-    gap:11px;
-    margin-bottom:12px;
+.todoBtn {
+  padding: 8px 12px;
+  background: gray;
+  color:white;
+  border: none;
+  border-radius: 5px;
+
 }
 
-input{
-    flex:1;
-    padding:8px;
-    border-radius:8px;
-    border:none;
-    outline:none;
+.active {
+  background: blue;
+  cursor: pointer;
 }
 
-.addBtn{
-    background:gray;
-    color:pink;
-   
-    padding:8px 12px;
-    border-radius:8px;
-    cursor:pointer;
+.list {
+  margin-top: 20px;
 }
 
-.addBtn:hover{
-    background:blue;
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
-
-.table{
-    width:100%;
-    border-collapse:collapse;
+.done {
+  text-decoration: line-through;
+  color: gray;
 }
 
-.table th{
-    background:#334155;
-    padding:8px;
+.actions button {
+  margin-left: 5px;
+  border: none;
+  padding: 5px 8px;
+  cursor: pointer;
+  border-radius: 4px;
 }
 
-.table td{
-    padding:8px;
-    border-bottom:1px  maroon;
+.completeBtn {
+  background:khaki;
+  color: black;
+  cursor:pointer;
 }
-
-
-.done{
-    text-decoration: line-through;
-    color:red;
-}
-
-
-.actions{
-    display:flex;
-    gap:5px;
-    justify-content:center;
-}
-
-
-.button{
-    padding:4px 8px;
-    border:none;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:12px;
-}
-
-button:disabled {
+.actions button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.completeBtn{
-    background:#22c55e;
-    color:white;
-}
-.completeBtn:hover{
-    background:#16a34a;
+.editBtn {
+  background: maroon;
+  color: white;
 }
 
-.editBtn{
-    background:pink;
-    color:black;
-}
-.editBtn:hover{
-    background:purple;
+.deleteBtn {
+  background:pink;
+  color: black;
 }
 
-.deleteBtn{
-    background:#ef4444;
-    color:white;
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
-.deleteBtn:hover{
-    background:#dc2626;
+
+.filterDropdown {
+  padding: 6px;
+  border-radius: 6px;
 }
